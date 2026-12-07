@@ -5,8 +5,6 @@ export default function TestimonialSectionJA() {
       role: "ビジネスプロフェッショナル",
       content:
         "ドリーム英語に初めて来た時、会議で英語の文章をほとんど話すことができませんでした。TEFL認定のビジネス英語プログラムを通じて、今では国際的なプレゼンテーションを自信を持って主導し、TOEIC700点を達成しました。向上した専門英語スキルのおかげで地域マネージャーに昇進しました。",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=yuki&backgroundColor=b6e3f4&clothesColor=262e33",
       achievement: "地域マネージャーに昇進",
     },
     {
@@ -14,8 +12,6 @@ export default function TestimonialSectionJA() {
       role: "退職教師",
       content:
         "教師を退職した後、頭を鋭く健康に保つことを心配していました。ドリーム英語の会話クラスは、精神的に活発でいるのを助けただけでなく、世界を旅するという私の夢もサポートしてくれました。今では旅行中に様々な国の人々と自信を持ってコミュニケーションを取り、各旅行をより意味深く豊かなものにしています。",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=hiroshi&backgroundColor=c084fc&clothesColor=3c4142",
       achievement: "世界旅行者・活発な心",
     },
     {
@@ -23,8 +19,6 @@ export default function TestimonialSectionJA() {
       role: "英語愛好家",
       content:
         "学校での教え方のせいで英語が嫌いでした - 文法ばかりで実際のコミュニケーションがありませんでした。しかし、ドリーム英語は英語が世界中の人々とつながることだと教えてくれました。クラスを通じて異文化コミュニケーションへの情熱を発見し、今ではシンガポールの友人と定期的に英語でチャットしています。言語が大陸を越えた友情を開くことができるのは素晴らしいことです。",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=akiko&backgroundColor=fbbf24&clothesColor=65a30d",
       achievement: "グローバル友情・コミュニケーション",
     },
   ];
@@ -57,8 +51,8 @@ export default function TestimonialSectionJA() {
             >
               <div className="flex items-center mb-8">
                 <img
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
+                  src="/anonymous-avatar.svg"
+                  alt=""
                   className="w-20 h-20 rounded-full mr-6 border-4 border-orange-200 shadow-md"
                 />
                 <div>

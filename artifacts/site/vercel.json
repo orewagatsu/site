@@ -2,7 +2,18 @@
   "buildCommand": "pnpm run build",
   "outputDirectory": "dist/public",
   "installCommand": "pnpm install --no-frozen-lockfile",
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "routes": [
+    { "src": "/sitemap\\.xml", "dest": "/api/sitemap" },
     { "src": "/api/blog/(.*)", "dest": "/api/blog?__p=$1" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }

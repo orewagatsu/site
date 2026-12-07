@@ -89,6 +89,11 @@ export default function NavigationBar() {
             to={isJapanese ? "/" : "/en"}
             className="flex items-center space-x-2"
           >
+            <img
+              src="/dream-logo.jpg"
+              alt=""
+              className="h-12 w-16 object-cover object-center"
+            />
             <div className="text-2xl font-bold text-emerald-600">
               {isJapanese ? "ドリーム英語" : "Dream English"}
             </div>

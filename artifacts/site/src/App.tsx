@@ -18,6 +18,7 @@ import BlogPage from "./components/BlogPage";
 import BlogPageJA from "./components/BlogPageJA";
 import BlogPostPage from "./components/BlogPostPage";
 import AdminPage from "./components/AdminPage";
+import SEO from "./components/SEO";
 import { Analytics } from "@vercel/analytics/react";
 
 function App() {
@@ -50,7 +51,15 @@ function App() {
         <Route path="/intercultural-consulting" element={<InterculturalConsultingPageJA />} />
 
         {/* Admin */}
-        <Route path="/admin" element={<AdminPage />} />
+        <Route
+          path="/admin"
+          element={
+            <>
+              <SEO title="Blog Admin | Dream English School" robots="noindex, nofollow" />
+              <AdminPage />
+            </>
+          }
+        />
       </Routes>
       <Analytics />
     </HelmetProvider>

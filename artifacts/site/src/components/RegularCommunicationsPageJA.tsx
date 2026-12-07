@@ -58,7 +58,7 @@ export default function RegularCommunicationsPageJA() {
     {
       title: "会話サークル",
       description: "リラックスした雰囲気での少人数グループディスカッション",
-      duration: "90分",
+      duration: "60分",
       size: "4-6名",
       frequency: "週1回",
     },
@@ -70,11 +70,11 @@ export default function RegularCommunicationsPageJA() {
       frequency: "柔軟",
     },
     {
-      title: "コーヒーチャットセッション",
-      description: "コーヒーとスナックを楽しみながらのカジュアルな英語練習",
-      duration: "45分",
-      size: "2-4名",
-      frequency: "隔週",
+      title: "定期イベント",
+      description: "料理教室や英語ゲームナイトなど、楽しいアクティビティ",
+      duration: "120分",
+      size: "6-10名",
+      frequency: "隔月",
     },
   ];
 
@@ -84,24 +84,20 @@ export default function RegularCommunicationsPageJA() {
       role: "大学生",
       content:
         "会話クラスのおかげで国際的な友達を作ることができ、どんな状況でも英語を話すことに自信を持てるようになりました。",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=suzuki&backgroundColor=b6e3f4&clothesColor=262e33&eyesColor=262e33&facialHairColor=724133&hairColor=724133&hatColor=0052cc&mouthColor=d50000&skinColor=fdbcb4",
     },
     {
       name: "中村 武",
       role: "退職者",
       content:
         "旅行の話を共有し、他の文化について学ぶのが大好きです。これらのクラスは私を積極的に参加させ、学習を続けさせてくれます。",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=nakamura&backgroundColor=c084fc&clothesColor=3c4142&eyesColor=262e33&facialHairColor=724133&hairColor=65471f&hatColor=0052cc&mouthColor=d50000&skinColor=f8d25c",
     },
   ];
 
   return (
     <>
       <SEO
-        title="定期英会話クラス - いわき市のTEFL認定指導 | ドリーム英語"
-        description="いわき市でTEFL認定講師による自然な英会話スキル構築。実践的コミュニケーション練習と文化交流を通じて、ビジネス英語とTOEIC対策プログラムを補完するクラス。"
+        title="英会話クラス - いわき市のTEFL認定指導 | ドリーム英語"
+        description="いわき市でTEFL認定講師と自然な英会話力を身につけましょう。実践的なコミュニケーション練習と文化交流を通じて、ビジネス英語やTOEIC対策を補完するクラスです。"
         keywords="英会話クラス いわき, TEFL認定会話指導, 英語スピーキング練習, 会話サークル いわき, 英語コミュニケーションスキル 日本"
         lang="ja"
         canonical="https://www.dreamenglishiwaki.com/regular-communications"
@@ -118,10 +114,10 @@ export default function RegularCommunicationsPageJA() {
             <div className="max-w-4xl mx-auto text-center">
               <MessageCircle className="w-16 h-16 mx-auto mb-6 text-rose-200" />
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                定期英会話クラス
+                英会話クラス - いわき市のTEFL認定指導
               </h1>
               <p className="text-xl text-rose-100 mb-8">
-                人生、文化、そしてあなたの興味について意味のある議論を通じて、自然な英会話スキルを構築しましょう。
+                いわき市でTEFL認定講師と自然な英会話力を身につけましょう。実践的なコミュニケーション練習と文化交流を通じて、ビジネス英語やTOEIC対策を補完します。
               </p>
               <Button
                 size="lg"
@@ -237,8 +233,8 @@ export default function RegularCommunicationsPageJA() {
                   <CardContent className="p-6">
                     <div className="flex items-center mb-4">
                       <img
-                        src={testimonial.avatar}
-                        alt={testimonial.name}
+                        src="/anonymous-avatar.svg"
+                        alt=""
                         className="w-12 h-12 rounded-full mr-4"
                       />
                       <div>
@@ -375,10 +371,10 @@ export default function RegularCommunicationsPageJA() {
                 <CardContent className="p-6 text-center">
                   <Target className="w-8 h-8 text-blue-600 mx-auto mb-4" />
                   <h3 className="font-semibold text-gray-800 mb-2">
-                    TOEICスピーキング
+                    TOEIC・TOEFL対策
                   </h3>
                   <p className="text-gray-600 text-sm">
-                    TOEICスピーキングテスト成功のためのターゲット練習
+                    TOEIC・TOEFLの目標達成に向けた集中的な練習
                   </p>
                 </CardContent>
               </Card>

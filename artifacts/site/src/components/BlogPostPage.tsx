@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import SEO from "./SEO";
 import { Calendar, ArrowLeft, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SEO_CONFIG } from "../config/seo";
 
 interface Post {
   id: number;
@@ -17,6 +18,7 @@ interface Post {
   image_url: string;
   published_at: string | null;
   created_at: string;
+  updated_at: string | null;
 }
 
 const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80";
@@ -68,22 +70,58 @@ export default function BlogPostPage({ lang = "en" }: { lang?: "en" | "ja" }) {
   const title = lang === "ja" ? (post.ja_title || post.en_title) : post.en_title;
   const content = lang === "ja" ? (post.ja_content || post.en_content) : post.en_content;
   const excerpt = lang === "ja" ? (post.ja_excerpt || post.en_excerpt) : post.en_excerpt;
-  const dateStr = new Date(post.published_at || post.created_at).toLocaleDateString(
+  const publishedAt = post.published_at || post.created_at;
+  const modifiedAt = post.updated_at || publishedAt;
+  const image = post.image_url || FALLBACK_IMAGE;
+  const canonical = `${SEO_CONFIG.siteUrl}${lang === "ja" ? "" : "/en"}/blog/${post.slug}`;
+  const dateStr = new Date(publishedAt).toLocaleDateString(
     lang === "ja" ? "ja-JP" : "en-US",
     { year: "numeric", month: "long", day: "numeric" }
   );
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: excerpt,
+    image,
+    datePublished: publishedAt,
+    dateModified: modifiedAt,
+    inLanguage: lang,
+    articleSection: post.en_category,
+    author: {
+      "@type": "Organization",
+      name: SEO_CONFIG.siteName,
+      url: SEO_CONFIG.siteUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SEO_CONFIG.siteName,
+      url: SEO_CONFIG.siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SEO_CONFIG.siteUrl}/dream-logo.jpg`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonical,
+    },
+  };
 
   return (
     <>
       <SEO
         title={`${title} | Dream English Iwaki`}
         description={excerpt}
-        canonical={`https://www.dreamenglishiwaki.com${lang === "ja" ? "" : "/en"}/blog/${post.slug}`}
+        canonical={canonical}
         lang={lang}
+        ogType="article"
+        ogImage={image}
+        structuredData={articleSchema}
         hreflangAlternates={[
-          { hreflang: "ja", href: `https://www.dreamenglishiwaki.com/blog/${post.slug}` },
-          { hreflang: "en", href: `https://www.dreamenglishiwaki.com/en/blog/${post.slug}` },
-          { hreflang: "x-default", href: `https://www.dreamenglishiwaki.com/blog/${post.slug}` },
+          { hreflang: "ja", href: `${SEO_CONFIG.siteUrl}/blog/${post.slug}` },
+          { hreflang: "en", href: `${SEO_CONFIG.siteUrl}/en/blog/${post.slug}` },
+          { hreflang: "x-default", href: `${SEO_CONFIG.siteUrl}/blog/${post.slug}` },
         ]}
       />
 

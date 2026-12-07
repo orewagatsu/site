@@ -13,9 +13,7 @@ export default function BusinessEnglishPageJA() {
   const programs = [
     {
       title: "エグゼクティブコミュニケーション",
-      description: "上級管理職およびリーダーシップ役職のための高度な英語",
-      duration: "12週間",
-      level: "上級",
+      description: "上級管理職やリーダー向けの高度な英語",
       features: [
         "プレゼンテーションスキル",
         "会議の進行",
@@ -25,9 +23,7 @@ export default function BusinessEnglishPageJA() {
     },
     {
       title: "プロフェッショナル会議",
-      description: "英語での効果的なビジネス会議の技術をマスター",
-      duration: "8週間",
-      level: "中級+",
+      description: "英語で効果的なビジネス会議を行うスキルを身につけます",
       features: [
         "会議の語彙",
         "議題管理",
@@ -36,15 +32,13 @@ export default function BusinessEnglishPageJA() {
       ],
     },
     {
-      title: "メール・文書コミュニケーション",
-      description: "国際ビジネスのためのプロフェッショナルライティングスキル",
-      duration: "6週間",
-      level: "中級",
+      title: "職種別スキル",
+      description: "業界に特化した語彙とコミュニケーションを身につけます",
       features: [
-        "メールエチケット",
-        "レポート作成",
-        "提案書作成",
-        "プロフェッショナルなトーン",
+        "業界用語の理解",
+        "営業・マーケティングで使う表現",
+        "人を動かすリーダーシップ表現",
+        "専門用語",
       ],
     },
   ];
@@ -79,17 +73,17 @@ export default function BusinessEnglishPageJA() {
             <div className="max-w-4xl mx-auto text-center">
               <Briefcase className="w-16 h-16 mx-auto mb-6 text-emerald-200" />
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                ビジネス英語プログラム
+                ビジネス英語プログラム - いわき市のTEFL認定指導
               </h1>
               <p className="text-xl text-emerald-100 mb-8">
-                現代の職場に合わせたプロフェッショナルな英語コミュニケーションスキルでキャリアを向上させましょう。
+                TEFL認定講師によるビジネス英語指導とTOEIC対策で、キャリアアップを目指しませんか。いわき市で、ビジネスコンサルタント、エグゼクティブ、そして世界を舞台に活躍したい社会人向けの英語プログラムを提供しています。
               </p>
               <Button
                 size="lg"
                 className="bg-amber-500 hover:bg-amber-600"
                 onClick={() => (window.location.href = "/contact")}
               >
-                相談予約
+                無料相談を予約
               </Button>
             </div>
           </div>
@@ -100,10 +94,10 @@ export default function BusinessEnglishPageJA() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold mb-6 text-gray-800">
-                私たちのビジネス英語プログラム
+                いわき市のTEFL認定ビジネス英語プログラム
               </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                あなたの専門的な発達ニーズに合わせて設計された専門プログラムからお選びください。
+                ビジネスコンサルタント、エグゼクティブ、社会人向けの専門プログラムからお選びいただけます。TOEIC対策や異文化コンサルティングにも対応しています。
               </p>
             </div>
 

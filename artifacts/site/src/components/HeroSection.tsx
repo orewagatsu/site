@@ -31,9 +31,9 @@ export default function HeroSection() {
           <div className="relative">
             <div className="absolute -inset-4 bg-gradient-to-r from-orange-300 to-yellow-300 rounded-2xl blur opacity-30"></div>
             <img
-              src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=600&q=80"
-              alt="TEFL certified English teachers conducting Business English and TOEIC preparation classes in Iwaki, Japan"
-              className="relative rounded-2xl shadow-2xl border-4 border-white/20"
+              src="/me.jpg"
+              alt="Dream English instructor"
+              className="relative mx-auto h-[450px] max-w-full rounded-2xl object-contain shadow-2xl border-4 border-white/20 md:h-[500px]"
             />
           </div>
         </div>

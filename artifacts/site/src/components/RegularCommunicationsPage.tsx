@@ -102,16 +102,12 @@ export default function RegularCommunicationsPage() {
       role: "University Student",
       content:
         "The conversation classes helped me make international friends and feel more confident speaking English in any situation.",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=suzuki&backgroundColor=b6e3f4&clothesColor=262e33&eyesColor=262e33&facialHairColor=724133&hairColor=724133&hatColor=0052cc&mouthColor=d50000&skinColor=fdbcb4",
     },
     {
       name: "Nakamura",
       role: "Retiree",
       content:
         "I love sharing stories about my travels and learning about other cultures. These classes keep me engaged and learning.",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=nakamura&backgroundColor=c084fc&clothesColor=3c4142&eyesColor=262e33&facialHairColor=724133&hairColor=65471f&hatColor=0052cc&mouthColor=d50000&skinColor=f8d25c",
     },
   ];
 
@@ -262,8 +258,8 @@ export default function RegularCommunicationsPage() {
                   <CardContent className="p-6">
                     <div className="flex items-center mb-4">
                       <img
-                        src={testimonial.avatar}
-                        alt={testimonial.name}
+                        src="/anonymous-avatar.svg"
+                        alt=""
                         className="w-12 h-12 rounded-full mr-4"
                       />
                       <div>

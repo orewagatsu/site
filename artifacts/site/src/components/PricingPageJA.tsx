@@ -25,7 +25,7 @@ export default function PricingPageJA() {
       period: "月額",
       description: "週1回、教室またはオンラインでのグループクラス",
       features: [
-        "週1回90分のセッション",
+        "週1回60分のセッション",
         "少人数環境（4-6名）",
         "TEFL認定講師による指導",
         "オンラインまたは対面の柔軟なオプション",

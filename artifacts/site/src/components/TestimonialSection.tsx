@@ -5,8 +5,6 @@ export default function TestimonialSection() {
       role: "Business Professional",
       content:
         "When I first walked into Dream English, I could barely speak English in business meetings. Through their TEFL-certified Business English program, I now confidently lead international presentations and achieved a 700 TOEIC score. I was promoted to regional manager thanks to my improved professional English skills.",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=yuki&backgroundColor=b6e3f4&clothesColor=262e33",
       achievement: "Promoted to Regional Manager",
     },
     {
@@ -14,8 +12,6 @@ export default function TestimonialSection() {
       role: "Retired Teacher",
       content:
         "After retiring from teaching, I was worried about keeping my mind sharp and healthy. Dream English's conversation classes not only helped me stay mentally active but also supported my dream of traveling the world. Now I confidently communicate with people from various countries during my travels, making each journey more meaningful and enriching.",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=hiroshi&backgroundColor=c084fc&clothesColor=3c4142",
       achievement: "World Traveler & Active Mind",
     },
     {
@@ -23,8 +19,6 @@ export default function TestimonialSection() {
       role: "English Enthusiast",
       content:
         "I used to hate English because of how it was taught in school - all grammar and no real communication. But Dream English showed me that English is about connecting with people around the world. Through their classes, I discovered my passion for cross-cultural communication and now regularly chat with my friend in Singapore in English. It's amazing how language can open up friendships across continents.",
-      avatar:
-        "https://api.dicebear.com/7.x/avataaars/svg?seed=akiko&backgroundColor=fbbf24&clothesColor=65a30d",
       achievement: "Global Friendship & Communication",
     },
   ];
@@ -59,8 +53,8 @@ export default function TestimonialSection() {
             >
               <div className="flex items-center mb-8">
                 <img
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
+                  src="/anonymous-avatar.svg"
+                  alt=""
                   className="w-20 h-20 rounded-full mr-6 border-4 border-orange-200 shadow-md"
                 />
                 <div>

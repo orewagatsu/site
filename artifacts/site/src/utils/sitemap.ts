@@ -6,7 +6,31 @@ export interface SitemapUrl {
   priority?: number;
 }
 
-export const generateSitemap = (baseUrl: string = 'https://www.dreamenglishiwaki.com'): string => {
+export interface SitemapPost {
+  slug: string;
+  published_at?: string | Date | null;
+  created_at?: string | Date | null;
+  updated_at?: string | Date | null;
+}
+
+const escapeXml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+const sitemapDate = (value?: string | Date | null) => {
+  if (!value) return undefined;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString().split('T')[0];
+};
+
+export const generateSitemap = (
+  posts: SitemapPost[] = [],
+  baseUrl: string = 'https://www.dreamenglishiwaki.com',
+): string => {
   const currentDate = new Date().toISOString().split('T')[0];
   
   const urls: SitemapUrl[] = [
@@ -15,6 +39,7 @@ export const generateSitemap = (baseUrl: string = 'https://www.dreamenglishiwaki
     { loc: `${baseUrl}/en/business-english`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
     { loc: `${baseUrl}/en/regular-communications`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
     { loc: `${baseUrl}/en/intercultural-consulting`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
+    { loc: `${baseUrl}/en/business-consulting`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
     { loc: `${baseUrl}/en/pricing`, lastmod: currentDate, changefreq: 'monthly', priority: 0.8 },
     { loc: `${baseUrl}/en/contact`, lastmod: currentDate, changefreq: 'monthly', priority: 0.8 },
     { loc: `${baseUrl}/en/blog`, lastmod: currentDate, changefreq: 'weekly', priority: 0.7 },
@@ -24,15 +49,25 @@ export const generateSitemap = (baseUrl: string = 'https://www.dreamenglishiwaki
     { loc: `${baseUrl}/business-english`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
     { loc: `${baseUrl}/regular-communications`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
     { loc: `${baseUrl}/intercultural-consulting`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
+    { loc: `${baseUrl}/business-consulting`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
     { loc: `${baseUrl}/pricing`, lastmod: currentDate, changefreq: 'monthly', priority: 0.8 },
     { loc: `${baseUrl}/contact`, lastmod: currentDate, changefreq: 'monthly', priority: 0.8 },
     { loc: `${baseUrl}/blog`, lastmod: currentDate, changefreq: 'weekly', priority: 0.7 },
   ];
 
+  for (const post of posts) {
+    const slug = encodeURIComponent(post.slug);
+    const lastmod = sitemapDate(post.updated_at || post.published_at || post.created_at);
+    urls.push(
+      { loc: `${baseUrl}/blog/${slug}`, lastmod, changefreq: 'monthly', priority: 0.6 },
+      { loc: `${baseUrl}/en/blog/${slug}`, lastmod, changefreq: 'monthly', priority: 0.6 },
+    );
+  }
+
   const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url => `  <url>
-    <loc>${url.loc}</loc>
+    <loc>${escapeXml(url.loc)}</loc>
     ${url.lastmod ? `<lastmod>${url.lastmod}</lastmod>` : ''}
     ${url.changefreq ? `<changefreq>${url.changefreq}</changefreq>` : ''}
     ${url.priority ? `<priority>${url.priority}</priority>` : ''}
