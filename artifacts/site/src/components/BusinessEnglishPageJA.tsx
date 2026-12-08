@@ -112,10 +112,6 @@ export default function BusinessEnglishPageJA() {
                       {program.title}
                     </CardTitle>
                     <CardDescription>{program.description}</CardDescription>
-                    <div className="flex justify-between text-sm text-gray-500 mt-2">
-                      <span>期間: {program.duration}</span>
-                      <span>レベル: {program.level}</span>
-                    </div>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2">

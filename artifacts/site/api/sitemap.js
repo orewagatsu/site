@@ -1,5 +1,5 @@
 import pg from "pg";
-import { generateSitemap } from "../src/utils/sitemap.ts";
+import { generateSitemap } from "../src/utils/sitemap.js";
 
 const { Pool } = pg;
 const pool = new Pool({

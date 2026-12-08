@@ -1,19 +1,4 @@
-// Sitemap generator for Dream English School
-export interface SitemapUrl {
-  loc: string;
-  lastmod?: string;
-  changefreq?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
-  priority?: number;
-}
-
-export interface SitemapPost {
-  slug: string;
-  published_at?: string | Date | null;
-  created_at?: string | Date | null;
-  updated_at?: string | Date | null;
-}
-
-const escapeXml = (value: string) =>
+const escapeXml = (value) =>
   value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -21,19 +6,19 @@ const escapeXml = (value: string) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 
-const sitemapDate = (value?: string | Date | null) => {
+const sitemapDate = (value) => {
   if (!value) return undefined;
   const date = value instanceof Date ? value : new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString().split('T')[0];
 };
 
 export const generateSitemap = (
-  posts: SitemapPost[] = [],
-  baseUrl: string = 'https://www.dreamenglishiwaki.com',
-): string => {
+  posts = [],
+  baseUrl = 'https://www.dreamenglishiwaki.com',
+) => {
   const currentDate = new Date().toISOString().split('T')[0];
   
-  const urls: SitemapUrl[] = [
+  const urls = [
     // English pages
     { loc: `${baseUrl}/en`, lastmod: currentDate, changefreq: 'weekly', priority: 1.0 },
     { loc: `${baseUrl}/en/business-english`, lastmod: currentDate, changefreq: 'monthly', priority: 0.9 },
@@ -78,7 +63,7 @@ ${urls.map(url => `  <url>
 };
 
 // Generate robots.txt content
-export const generateRobotsTxt = (baseUrl: string = 'https://www.dreamenglishiwaki.com'): string => {
+export const generateRobotsTxt = (baseUrl = 'https://www.dreamenglishiwaki.com') => {
   return `User-agent: *
 Allow: /
 
